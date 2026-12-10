@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Beast Quest 3D - Web Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- SCREEN 1: TITLE SCREEN -->
+  <div id="title-screen" class="screen active">
+    <div class="title-bg"></div>
+    <div class="title-content">
+      <h1 class="game-logo">Beast<br/><span>Quest</span></h1>
+      <button id="btn-play" class="gold-btn">PLAY</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: AVANTIA WORLD MAP -->
+  <div id="map-screen" class="screen">
+    <div class="map-bg"></div>
+    <div class="parchment-map">
+      <div class="map-header">
+        <span class="map-region-title">AVANTIA</span>
+      </div>
+
+      <div class="boss-node nanook-node" id="select-nanook">
+        <div class="shield-badge">NANOOK</div>
+        <small>Active Region</small>
+      </div>
+
+      <div class="boss-node locked-node left-lock">
+        <div class="shield-badge locked">🔒</div>
+        <button class="unlock-btn" onclick="alert('Complete Nanook World first!')">UNLOCK</button>
+      </div>
+
+      <div class="boss-node locked-node right-lock">
+        <div class="shield-badge locked">🔒</div>
+        <button class="unlock-btn" onclick="alert('Complete Nanook World first!')">UNLOCK</button>
+      </div>
+
+      <div class="map-stats">
+        <div><strong>NANOOK WORLD</strong> <span>24%</span></div>
+        <div>EQUIPMENT: <span>24%</span></div>
+        <div>ACHIEVEMENTS: <span>24%</span></div>
+        <div>TREASURES: <span>24%</span></div>
+      </div>
+
+      <button id="btn-enter-world" class="round-go-btn">▶</button>
+    </div>
+
+    <div class="currency-stack bottom-left">
+      <div class="curr-item">🟡 <span id="map-coins">422</span></div>
+      <div class="curr-item">💎 <span id="map-gems">13</span></div>
+      <div class="curr-item">🧪 <span id="map-potions">2</span></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: 3D GAMEPLAY SCREEN -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top Left HUD -->
+    <div class="hud-top-left">
+      <div class="hp-row">
+        <div class="avatar-box">⚔️</div>
+        <div class="hp-wrapper">
+          <div class="hp-bar-bg">
+            <div id="hp-fill" class="hp-fill" style="width: 66%;"></div>
+          </div>
+          <div id="hp-text" class="hp-text">96/145</div>
+        </div>
+      </div>
+
+      <div class="currency-stack">
+        <div class="curr-item">🟡 <span id="hud-coins">422</span></div>
+        <div class="curr-item">💎 <span id="hud-gems">13</span></div>
+        <div class="curr-item" id="btn-potion">🧪 <span id="hud-potions">2</span></div>
+      </div>
+    </div>
+
+    <!-- Top Right Minimap & Buttons -->
+    <div class="hud-top-right">
+      <div class="right-icons">
+        <button id="btn-open-map" class="circle-icon" title="World Map">🗺️</button>
+        <button id="btn-heal" class="circle-icon" title="Use Potion">🧪</button>
+      </div>
+      <canvas id="minimap-canvas" width="110" height="110"></canvas>
+    </div>
+
+    <!-- Left Virtual Joystick -->
+    <div id="joystick-zone" class="joystick-zone">
+      <div id="joystick-base" class="joystick-base">
+        <div id="joystick-stick" class="joystick-stick"></div>
+      </div>
+    </div>
+
+    <!-- Right Combat & Camera Swipe Area -->
+    <div id="camera-zone" class="camera-zone"></div>
+    <div class="action-buttons">
+      <button id="btn-attack" class="action-btn attack-btn">⚔️ Slash</button>
+      <button id="btn-dodge" class="action-btn dodge-btn">👟 Dodge</button>
+    </div>
+
+    <!-- Bottom XP Bar -->
+    <div class="hud-bottom-xp">
+      <span id="xp-level">LV 4</span>
+      <div class="xp-bar-bg">
+        <div id="xp-fill" class="xp-fill" style="width: 96.6%;"></div>
+      </div>
+      <span id="xp-value">966/1000</span>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

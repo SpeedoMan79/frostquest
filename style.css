@@ -1,0 +1,372 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2838;
+  font-family: 'Trebuchet MS', sans-serif;
+  color: #fff;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* TITLE SCREEN */
+.title-bg, .map-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7fb3d5 0%, #d6eaf8 58%, #eef7fc 100%);
+}
+
+.title-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.game-logo {
+  text-align: center;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 0.95;
+  color: #ffd147;
+  text-shadow: 0 4px 0 #7a4408, 0 8px 18px rgba(0,0,0,0.45);
+}
+
+.game-logo span {
+  font-size: 1.15em;
+  color: #ffbe2e;
+}
+
+.gold-btn {
+  padding: 14px 46px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff8dc;
+  background: linear-gradient(180deg, #e59a1c, #9c5606);
+  border: 3px solid #ffe48f;
+  border-radius: 28px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+  cursor: pointer;
+}
+
+/* MAP SCREEN */
+.parchment-map {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 760px);
+  height: min(84vh, 430px);
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #f3dfb6, #dec088 65%, #c9a66b);
+  border: 5px solid #6b4218;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+  color: #3b230c;
+  padding: 16px;
+}
+
+.map-region-title {
+  float: right;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #8c4a09;
+}
+
+.boss-node {
+  position: absolute;
+  text-align: center;
+}
+
+.nanook-node {
+  top: 14%;
+  left: 44%;
+}
+
+.left-lock {
+  top: 42%;
+  left: 18%;
+}
+
+.right-lock {
+  top: 32%;
+  left: 65%;
+}
+
+.shield-badge {
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #5dade2, #1f618d);
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #f7dc6f;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.shield-badge.locked {
+  background: linear-gradient(180deg, #7f8c8d, #424949);
+  border-color: #bdc3c7;
+}
+
+.unlock-btn {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  border: 2px solid #d4efdf;
+  background: linear-gradient(180deg, #2ecc71, #1e8449);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.map-stats {
+  position: absolute;
+  right: 95px;
+  bottom: 18px;
+  text-align: right;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.round-go-btn {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #ffe599;
+  background: linear-gradient(180deg, #f39c12, #9a5205);
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* GAMEPLAY HUD */
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud-top-left {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2c3e50;
+  border: 2px solid #f5b041;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.hp-wrapper {
+  width: 165px;
+}
+
+.hp-bar-bg {
+  height: 16px;
+  background: rgba(20, 20, 20, 0.75);
+  border: 2px solid #d4ac0d;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+}
+
+.hp-text {
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px #000;
+}
+
+.currency-stack {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.currency-stack.bottom-left {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 15;
+}
+
+.curr-item {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  width: fit-content;
+}
+
+.hud-top-right {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.right-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.circle-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #f5b041;
+  background: rgba(44, 28, 12, 0.8);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+#minimap-canvas {
+  border-radius: 50%;
+  border: 3px solid #d4ac0d;
+  background: rgba(214, 234, 248, 0.85);
+}
+
+/* JOYSTICK & CONTROLS */
+.joystick-zone {
+  position: fixed;
+  left: 18px;
+  bottom: 42px;
+  width: 130px;
+  height: 130px;
+  z-index: 10;
+}
+
+.joystick-base {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.joystick-stick {
+  position: absolute;
+  left: 33px;
+  top: 33px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.camera-zone {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 85%;
+  z-index: 5;
+}
+
+.action-buttons {
+  position: fixed;
+  right: 18px;
+  bottom: 46px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 10px 16px;
+  border-radius: 22px;
+  border: 2px solid #ffe599;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.attack-btn {
+  background: linear-gradient(180deg, #e67e22, #935116);
+}
+
+.dodge-btn {
+  background: linear-gradient(180deg, #3498db, #1f618d);
+}
+
+/* BOTTOM XP BAR */
+.hud-bottom-xp {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: rgba(15, 20, 28, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  z-index: 12;
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+
+.xp-bar-bg {
+  flex: 1;
+  height: 10px;
+  background: #2c3e50;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f7dc6f, #f39c12);
+}
