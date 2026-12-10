@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Beast Quest 3D - Web Prototype</title>
+  <title>Frost Quest 3D</title>
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
     {
@@ -18,7 +18,7 @@
   <div id="title-screen" class="screen active">
     <div class="title-bg"></div>
     <div class="title-content">
-      <h1 class="game-logo">Beast<br/><span>Quest</span></h1>
+      <h1 class="game-logo">Frost<br/><span>Quest</span></h1>
       <button id="btn-play" class="gold-btn">PLAY</button>
     </div>
   </div>
@@ -31,35 +31,35 @@
         <span class="map-region-title">AVANTIA</span>
       </div>
 
-      <div class="boss-node nanook-node" id="select-nanook">
+      <div class="boss-node active-region" data-region="nanook" id="node-nanook">
         <div class="shield-badge">NANOOK</div>
-        <small>Active Region</small>
+        <small id="status-nanook">Icy Plains</small>
       </div>
 
-      <div class="boss-node locked-node left-lock">
-        <div class="shield-badge locked">🔒</div>
-        <button class="unlock-btn" onclick="alert('Complete Nanook World first!')">UNLOCK</button>
+      <div class="boss-node locked-node left-lock" data-region="ferno" id="node-ferno">
+        <div class="shield-badge locked" id="badge-ferno">🔒</div>
+        <button class="unlock-btn" id="btn-unlock-ferno">UNLOCK</button>
       </div>
 
-      <div class="boss-node locked-node right-lock">
-        <div class="shield-badge locked">🔒</div>
-        <button class="unlock-btn" onclick="alert('Complete Nanook World first!')">UNLOCK</button>
+      <div class="boss-node locked-node right-lock" data-region="sepron" id="node-sepron">
+        <div class="shield-badge locked" id="badge-sepron">🔒</div>
+        <button class="unlock-btn" id="btn-unlock-sepron">UNLOCK</button>
       </div>
 
       <div class="map-stats">
-        <div><strong>NANOOK WORLD</strong> <span>24%</span></div>
-        <div>EQUIPMENT: <span>24%</span></div>
-        <div>ACHIEVEMENTS: <span>24%</span></div>
-        <div>TREASURES: <span>24%</span></div>
+        <div><strong id="selected-region-label">NANOOK WORLD</strong> <span id="stat-world">24%</span></div>
+        <div>EQUIPMENT: <span id="stat-equip">24%</span></div>
+        <div>ACHIEVEMENTS: <span id="stat-ach">24%</span></div>
+        <div>TREASURES: <span id="stat-tres">24%</span></div>
       </div>
 
-      <button id="btn-enter-world" class="round-go-btn">▶</button>
+      <button id="btn-enter-world" class="round-go-btn" title="Enter Region">▶</button>
     </div>
 
     <div class="currency-stack bottom-left">
-      <div class="curr-item">🟡 <span id="map-coins">422</span></div>
-      <div class="curr-item">💎 <span id="map-gems">13</span></div>
-      <div class="curr-item">🧪 <span id="map-potions">2</span></div>
+      <div class="curr-item"><span class="coin-dot"></span><span id="map-coins">422</span></div>
+      <div class="curr-item"><span class="gem-dot"></span><span id="map-gems">13</span></div>
+      <div class="curr-item"><span class="potion-dot"></span><span id="map-potions">2</span></div>
     </div>
   </div>
 
@@ -67,10 +67,18 @@
   <div id="game-screen" class="screen">
     <canvas id="game-canvas"></canvas>
 
+    <!-- Boss Health Bar -->
+    <div id="boss-hud" class="boss-hud hidden">
+      <div id="boss-name" class="boss-name">NANOOK</div>
+      <div class="boss-bar-bg">
+        <div id="boss-hp-fill" class="boss-hp-fill" style="width: 100%;"></div>
+      </div>
+    </div>
+
     <!-- Top Left HUD -->
     <div class="hud-top-left">
       <div class="hp-row">
-        <div class="avatar-box">⚔️</div>
+        <div class="avatar-box">🛡️</div>
         <div class="hp-wrapper">
           <div class="hp-bar-bg">
             <div id="hp-fill" class="hp-fill" style="width: 66%;"></div>
@@ -80,20 +88,24 @@
       </div>
 
       <div class="currency-stack">
-        <div class="curr-item">🟡 <span id="hud-coins">422</span></div>
-        <div class="curr-item">💎 <span id="hud-gems">13</span></div>
-        <div class="curr-item" id="btn-potion">🧪 <span id="hud-potions">2</span></div>
+        <div class="curr-item"><span class="coin-dot"></span><span id="hud-coins">422</span></div>
+        <div class="curr-item"><span class="gem-dot"></span><span id="hud-gems">13</span></div>
+        <div class="curr-item" id="btn-potion"><span class="potion-dot"></span><span id="hud-potions">2</span></div>
       </div>
     </div>
 
     <!-- Top Right Minimap & Buttons -->
     <div class="hud-top-right">
       <div class="right-icons">
-        <button id="btn-open-map" class="circle-icon" title="World Map">🗺️</button>
-        <button id="btn-heal" class="circle-icon" title="Use Potion">🧪</button>
+        <button id="btn-open-map" class="circle-icon" title="World Map">☰</button>
+        <button id="btn-open-shop" class="circle-icon" title="Upgrades">⚒️</button>
+        <button id="btn-heal" class="circle-icon" title="Use Potion">+</button>
       </div>
-      <canvas id="minimap-canvas" width="110" height="110"></canvas>
+      <canvas id="minimap-canvas" width="112" height="112"></canvas>
     </div>
+
+    <!-- Floating Banner / Toast -->
+    <div id="game-banner" class="game-banner hidden"></div>
 
     <!-- Left Virtual Joystick -->
     <div id="joystick-zone" class="joystick-zone">
@@ -106,6 +118,7 @@
     <div id="camera-zone" class="camera-zone"></div>
     <div class="action-buttons">
       <button id="btn-attack" class="action-btn attack-btn">⚔️ Slash</button>
+      <button id="btn-block" class="action-btn block-btn">🛡️ Block</button>
       <button id="btn-dodge" class="action-btn dodge-btn">👟 Dodge</button>
     </div>
 
@@ -116,6 +129,46 @@
         <div id="xp-fill" class="xp-fill" style="width: 96.6%;"></div>
       </div>
       <span id="xp-value">966/1000</span>
+    </div>
+
+    <!-- Upgrade / Shop Modal -->
+    <div id="shop-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Forge & Upgrades</h3>
+          <button id="btn-close-shop" class="close-btn">✕</button>
+        </div>
+        <div class="shop-list">
+          <div class="shop-row">
+            <div>
+              <strong>Sword Power (Lv <span id="upg-sword-lv">1</span>)</strong>
+              <p>Deal +14 extra slash damage</p>
+            </div>
+            <button id="buy-sword" class="shop-btn">🟡 120</button>
+          </div>
+          <div class="shop-row">
+            <div>
+              <strong>Vitality & Shield (Lv <span id="upg-armor-lv">1</span>)</strong>
+              <p>+25 Max HP & stronger guard</p>
+            </div>
+            <button id="buy-armor" class="shop-btn">🟡 120</button>
+          </div>
+          <div class="shop-row">
+            <div>
+              <strong>Healing Potion</strong>
+              <p>Restores +50 HP in battle</p>
+            </div>
+            <button id="buy-potion" class="shop-btn">🟡 50</button>
+          </div>
+          <div class="shop-row">
+            <div>
+              <strong>Gem Blessing</strong>
+              <p>+40 XP & +150 Coins</p>
+            </div>
+            <button id="buy-gem-pack" class="shop-btn gem-btn">💎 2</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
